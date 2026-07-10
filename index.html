@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+<title>CRM Voice Capture V2 — MAN Visit Capture</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b5cab">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<style>
+:root{
+  --bg:#f4f7fb;--card:#ffffff;--ink:#111827;--muted:#667085;--line:#d8e2ef;
+  --navy:#071d33;--blue:#0b5cab;--cyan:#00a3e0;--green:#16a34a;--orange:#f59e0b;--red:#dc2626;
+  --shadow:0 18px 45px rgba(16,24,40,.12);--radius:22px;
+}
+*{box-sizing:border-box} html,body{margin:0;min-height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(145deg,#f8fbff,#eef4fb);color:var(--ink)}
+.app{max-width:520px;margin:0 auto;min-height:100vh;background:#f8fbff;box-shadow:0 0 0 1px rgba(15,23,42,.04)}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#06182c,#123c69 58%,#0872bc);color:white;padding:18px 16px 14px;border-bottom-left-radius:24px;border-bottom-right-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}h1{font-size:22px;margin:0;letter-spacing:-.4px}.sub{font-size:12px;color:#dbeafe;margin:5px 0 0}.badge{font-size:11px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.13);padding:7px 9px;border-radius:999px;white-space:nowrap}.status{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.status .box{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:9px}.status b{display:block;font-size:18px}.status span{font-size:10px;color:#dbeafe;text-transform:uppercase;letter-spacing:.04em}
+main{padding:14px 12px 86px}.screen{display:none}.screen.active{display:block}.card{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}.card h2{font-size:18px;margin:0 0 6px}.lead{font-size:13px;color:var(--muted);line-height:1.35;margin:0 0 12px}.hint{font-size:12px;line-height:1.35;background:#eff8ff;border-left:4px solid var(--cyan);border-radius:13px;padding:11px;color:#194866;margin:10px 0}textarea,input,select{width:100%;border:1px solid #cbd5e1;background:white;border-radius:14px;padding:12px;font-size:15px;color:var(--ink)}textarea{min-height:185px;resize:vertical;line-height:1.45}label{font-size:11px;text-transform:uppercase;font-weight:850;letter-spacing:.04em;color:#44546a;display:block;margin:11px 0 6px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.actions.one{grid-template-columns:1fr}button{border:0;border-radius:15px;padding:13px 12px;font-weight:850;cursor:pointer;font-size:14px}.primary{background:linear-gradient(135deg,var(--blue),var(--cyan));color:white}.secondary{background:#e8f1fb;color:#123c69}.ghost{background:white;border:1px solid var(--line);color:#344054}.danger{background:#fee2e2;color:#991b1b}.mic{height:86px;border-radius:24px;font-size:18px;background:linear-gradient(135deg,#0b5cab,#00a3e0);color:#fff;box-shadow:0 12px 28px rgba(11,92,171,.28)}.mic.recording{background:linear-gradient(135deg,#dc2626,#f59e0b);animation:pulse 1.2s infinite}@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:17px;padding:12px}.kpi small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;font-weight:850;letter-spacing:.04em}.kpi b{display:block;font-size:17px;color:#123c69;margin-top:4px}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:7px 10px;background:#edf6ff;color:#123c69;font-weight:850;font-size:12px;margin:3px 5px 3px 0}.pill.hot{background:#dcfce7;color:#166534}.pill.warm{background:#fef3c7;color:#92400e}.pill.cold{background:#fee2e2;color:#991b1b}.scorebar{height:13px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:9px 0 4px}.scorebar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--orange),var(--green))}.out{white-space:pre-wrap;background:#0f172a;color:#e5eef8;border-radius:18px;padding:14px;line-height:1.4;font-size:13px;min-height:130px}.list{display:grid;gap:9px}.visit{border:1px solid var(--line);background:white;border-radius:16px;padding:12px}.visit b{display:block;color:#123c69}.visit small{color:var(--muted)}.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:30}.tabbar{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0}.tab{padding:9px 2px 10px;background:transparent;color:#667085;border-radius:0;font-size:11px}.tab.active{color:#0b5cab;background:#eef6ff}.tab strong{display:block;font-size:18px}.minirow{display:flex;justify-content:space-between;gap:10px;align-items:center}.quality{font-size:12px;color:#667085}.editable{background:#fff;border:1px dashed #b8c6d8}.toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:#092340;color:white;border-radius:999px;padding:10px 14px;font-size:13px;display:none;z-index:80}.toast.show{display:block}.muted{color:var(--muted);font-size:12px}.warn{background:#fff7ed;border-left-color:#f59e0b;color:#7c2d12}.good{background:#f0fdf4;border-left-color:#16a34a;color:#14532d}@media(max-width:360px){.actions,.grid2,.kpis{grid-template-columns:1fr}.badge{display:none}textarea{min-height:160px}}
+@media print{header,.tabs,.actions,.mic,.toast{display:none}main{padding:0}.app{max-width:none;box-shadow:none}.screen{display:block}.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.out{color:#111827;background:#fff;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="header-top">
+    <div><h1>MAN Visit Capture V2</h1><p class="sub">Compte-rendu CRM en 45 secondes — sans connexion CRM</p></div>
+    <div class="badge">Prototype smartphone</div>
+  </div>
+  <div class="status">
+    <div class="box"><span>Score</span><b id="headScore">0</b></div>
+    <div class="box"><span>Température</span><b id="headTemp">—</b></div>
+    <div class="box"><span>Qualité</span><b id="headQuality">—</b></div>
+  </div>
+</header>
+
+<main>
+<section id="capture" class="screen active">
+  <div class="card">
+    <h2>🎤 Capture vocale</h2>
+    <p class="lead">Dictez naturellement votre sortie de RDV. L'outil détecte automatiquement les éléments clés puis génère les blocs à copier dans le CRM.</p>
+    <button id="micBtn" class="mic" onclick="toggleRec()">🎤 Démarrer la dictée</button>
+    <div class="hint"><b>Phrase guide :</b><br>J’ai vu [client] à [ville]. Ils ont [nombre] véhicules [marque]. Projet [renouvellement/extension]. Échéance [délai]. Décideur [présent/absent]. Objection [prix/délai/SAV]. Financement [LLD/crédit-bail]. Prochaine action [essai/offre/relance].</div>
+    <label>Dictée / notes brutes</label>
+    <textarea id="raw" placeholder="Ex : J’ai vu Dupont BTP à Toulouse. Ils ont 8 Ford, parc vieillissant, renouvellement dans 6 mois. Le dirigeant était présent. Ils trouvent MAN intéressant mais pensent que nous sommes plus chers. Financement LLD à étudier. Prochaine étape : proposer un essai TGE avec chiffrage."></textarea>
+    <div class="actions"><button class="secondary" onclick="loadDemo()">Charger démo</button><button class="primary" onclick="analyzeAndGo()">⚡ Analyser</button></div>
+  </div>
+  <div class="card">
+    <h2>Mode secours</h2>
+    <p class="lead">Si la reconnaissance vocale ne fonctionne pas sur l'iPhone ou le navigateur, utilisez le micro du clavier iOS/Android directement dans la zone de texte, puis cliquez sur Analyser.</p>
+  </div>
+</section>
+
+<section id="analyse" class="screen">
+  <div class="card">
+    <div class="minirow"><h2>🧠 Détection automatique</h2><span class="quality" id="qualityLabel">—</span></div>
+    <div class="kpis">
+      <div class="kpi"><small>Compte</small><b id="d_company">—</b></div>
+      <div class="kpi"><small>Localisation</small><b id="d_city">—</b></div>
+      <div class="kpi"><small>Parc</small><b id="d_fleet">—</b></div>
+      <div class="kpi"><small>Marques</small><b id="d_brands">—</b></div>
+      <div class="kpi"><small>Projet</small><b id="d_project">—</b></div>
+      <div class="kpi"><small>Échéance</small><b id="d_timeline">—</b></div>
+      <div class="kpi"><small>Décision</small><b id="d_decision">—</b></div>
+      <div class="kpi"><small>Financement</small><b id="d_finance">—</b></div>
+    </div>
+    <label>Objections détectées</label><div id="d_objections">—</div>
+    <label>Prochaine action</label><div id="d_next" class="hint good">—</div>
+    <label>Score opportunité</label><div class="scorebar"><span id="scoreBar"></span></div><div id="scoreText" class="muted">—</div>
+    <div class="actions"><button class="ghost" onclick="go('capture')">Modifier dictée</button><button class="primary" onclick="go('crm')">Voir blocs CRM</button></div>
+  </div>
+  <div class="card">
+    <h2>Correction rapide</h2>
+    <p class="lead">Tu peux corriger manuellement les champs détectés avant de générer le CRM.</p>
+    <div class="grid2">
+      <div><label>Compte</label><input id="e_company" class="editable"></div>
+      <div><label>Ville</label><input id="e_city" class="editable"></div>
+      <div><label>Parc</label><input id="e_fleet" class="editable"></div>
+      <div><label>Marques</label><input id="e_brands" class="editable"></div>
+      <div><label>Projet</label><input id="e_project" class="editable"></div>
+      <div><label>Échéance</label><input id="e_timeline" class="editable"></div>
+      <div><label>Décision</label><input id="e_decision" class="editable"></div>
+      <div><label>Financement</label><input id="e_finance" class="editable"></div>
+    </div>
+    <label>Prochaine action</label><textarea id="e_next" class="editable" style="min-height:75px"></textarea>
+    <div class="actions one"><button class="secondary" onclick="applyManual()">Appliquer les corrections</button></div>
+  </div>
+</section>
+
+<section id="crm" class="screen">
+  <div class="card"><h2>📋 Bloc CRM</h2><div id="crmBlock" class="out">Aucune analyse.</div><div class="actions"><button class="primary" onclick="copyText('crmBlock')">Copier CRM</button><button class="secondary" onclick="saveVisit()">💾 Sauvegarder</button></div></div>
+  <div class="card"><h2>📧 Relance client</h2><div id="mailBlock" class="out">Aucune analyse.</div><div class="actions one"><button class="primary" onclick="copyText('mailBlock')">Copier mail client</button></div></div>
+  <div class="card"><h2>👨‍💼 Résumé manager</h2><div id="managerBlock" class="out">Aucune analyse.</div><div class="actions one"><button class="primary" onclick="copyText('managerBlock')">Copier résumé manager</button></div></div>
+  <div class="card"><h2>📞 Script relance téléphone</h2><div id="phoneBlock" class="out">Aucune analyse.</div><div class="actions one"><button class="primary" onclick="copyText('phoneBlock')">Copier script</button></div></div>
+</section>
+
+<section id="history" class="screen">
+  <div class="card">
+    <h2>🕘 Historique local</h2>
+    <p class="lead">Les visites sont sauvegardées uniquement dans le navigateur de ce téléphone/PC via stockage local.</p>
+    <div id="historyList" class="list"></div>
+    <div class="actions"><button class="danger" onclick="clearHistory()">Vider historique</button><button class="ghost" onclick="exportHistory()">Exporter TXT</button></div>
+  </div>
+</section>
+</main>
+
+<nav class="tabs"><div class="tabbar">
+  <button class="tab active" data-tab="capture" onclick="go('capture')"><strong>🎤</strong>Capture</button>
+  <button class="tab" data-tab="analyse" onclick="go('analyse')"><strong>🧠</strong>Analyse</button>
+  <button class="tab" data-tab="crm" onclick="go('crm')"><strong>📋</strong>CRM</button>
+  <button class="tab" data-tab="history" onclick="go('history')"><strong>🕘</strong>Historique</button>
+</div></nav>
+<div id="toast" class="toast">Copié</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let recognition=null, recording=false, current=null;
+const brands=['MAN','Ford','Renault','Mercedes','Mercedes-Benz','Iveco','Volkswagen','VW','Peugeot','Citroën','Citroen','Fiat','Stellantis','Toyota','Opel','Nissan'];
+const cities=['Toulouse','Blagnac','Colomiers','Montauban','Albi','Castres','Tarbes','Pau','Bordeaux','Agen','Auch','Carcassonne','Narbonne','Perpignan','Montpellier','Nîmes','Rodez','Foix','Saint-Jory','Muret'];
+function norm(t){return (t||'').replace(/\s+/g,' ').trim()}
+function lower(t){return norm(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function firstMatch(t, regs){for(const r of regs){const m=t.match(r); if(m && m[1]) return norm(m[1]).replace(/[\.!,;:]$/,'')} return ''}
+function hasAny(l, arr){return arr.some(w=>l.includes(w))}
+function detectCompany(t){return firstMatch(t,[/soci[ée]t[ée]\s+([A-ZÀ-Ÿ0-9][A-Za-zÀ-ÿ0-9 '&\-]{2,45})/i,/j['’ ]?ai vu\s+([A-ZÀ-Ÿ0-9][A-Za-zÀ-ÿ0-9 '&\-]{2,45})(?:\s+à|\s+a|\s+qui|\s+avec|\.|,|$)/i,/visite chez\s+([A-ZÀ-Ÿ0-9][A-Za-zÀ-ÿ0-9 '&\-]{2,45})/i,/rendez[- ]?vous chez\s+([A-ZÀ-Ÿ0-9][A-Za-zÀ-ÿ0-9 '&\-]{2,45})/i,/client\s+([A-ZÀ-Ÿ0-9][A-Za-zÀ-ÿ0-9 '&\-]{2,45})/i,/prospect\s+([A-ZÀ-Ÿ0-9][A-Za-zÀ-ÿ0-9 '&\-]{2,45})/i]) || 'À compléter'}
+function detectCity(t){for(const c of cities){if(new RegExp('\\b'+c+'\\b','i').test(t)) return c} return firstMatch(t,[/\b(?:à|a|sur|secteur)\s+([A-ZÀ-Ÿ][A-Za-zÀ-ÿ\- ]{2,30})(?:\.|,|\s|$)/i]) || 'À compléter'}
+function detectFleet(t){let l=lower(t); let nums=[]; let re=/(\d+)\s*(?:v[ée]hicules?|utilitaires?|fourgonnettes?|fourgons?|camions?|tge|vul)/gi; let m; while((m=re.exec(t))!==null) nums.push(parseInt(m[1])); if(nums.length){return {label:String(nums.reduce((a,b)=>a+b,0))+' véhicule(s)', count:nums.reduce((a,b)=>a+b,0)}} if(l.includes('une dizaine')) return {label:'Environ 10 véhicules', count:10}; if(l.includes('quelques vehicules')) return {label:'Quelques véhicules', count:3}; return {label:'À compléter', count:0}}
+function detectBrands(t){let found=[]; for(const b of brands){if(new RegExp('\\b'+b.replace('-','[- ]?')+'\\b','i').test(t)) found.push(b==='VW'?'Volkswagen':b)} found=[...new Set(found)]; return found.length?found.join(', '):'À compléter'}
+function detectVehicleType(t){let l=lower(t); let types=[]; if(hasAny(l,['fourgon','fourgons']))types.push('Fourgon'); if(hasAny(l,['chassis','châssis','benne']))types.push('Châssis / benne'); if(hasAny(l,['frigo','frigorifique','temperature dirigee']))types.push('Frigorifique'); if(hasAny(l,['nacelle']))types.push('Nacelle'); if(hasAny(l,['transport de personnes','tpmr','minibus']))types.push('Transport de personnes'); return types.length?types.join(', '):'À préciser'}
+function detectProject(t){let l=lower(t); if(hasAny(l,['panne','immobilise','hs','urgent','urgence','besoin rapide'])) return 'Remplacement urgent'; if(hasAny(l,['renouvellement','renouveler','remplacer','changer','parc vieillissant','vieillissant','ancien','kilometres','kilométrage'])) return 'Renouvellement parc'; if(hasAny(l,['croissance','recrutement','nouvelle equipe','nouveau chantier','vehicule en plus','extension'])) return 'Extension flotte'; if(hasAny(l,['compare','comparaison','offre concurrente','concurrent'])) return 'Comparaison concurrence'; return 'À qualifier'}
+function detectTimeline(t){let l=lower(t); if(hasAny(l,['immediat','immediate','tout de suite','ce mois','sous 30 jours','rapidement','urgent'])) return {label:'Immédiat / < 30 jours', urgency:4}; let m=l.match(/dans\s+(\d+)\s*(mois|semaines?|jours?)/); if(m){let n=parseInt(m[1]), u=m[2]; if(u.startsWith('jour')) return {label:'Dans '+n+' jour(s)', urgency:4}; if(u.startsWith('semaine')) return {label:'Dans '+n+' semaine(s)', urgency:n<=8?4:3}; if(u.startsWith('mois')) return {label:'Dans '+n+' mois', urgency:n<=3?4:n<=6?3:n<=12?2:1};} if(l.includes('6 a 12')||l.includes('6 à 12'))return {label:'6 à 12 mois', urgency:2}; if(l.includes('annee prochaine')||l.includes('année prochaine'))return {label:'Année prochaine', urgency:1}; return {label:'À planifier', urgency:0}}
+function detectDecision(t){let l=lower(t); if(hasAny(l,['dirigeant present','patron present','gerant present','decideur present','responsable achat present'])) return 'Décideur présent'; if(hasAny(l,['dirigeant','patron','gerant','responsable achat','daf'])) return 'Décideur identifié'; if(hasAny(l,['chauffeur','chef d atelier','responsable exploitation','utilisateur'])) return 'Influenceur / utilisateur rencontré'; if(hasAny(l,['decideur absent','patron absent','pas le decideur'])) return 'Décideur absent'; return 'À qualifier'}
+function detectObjections(t){let l=lower(t), obs=[]; if(hasAny(l,['trop cher','plus cher','prix','tarif','remise','budget','mensualite']))obs.push('Prix / budget'); if(hasAny(l,['delai','délai','disponibilite','disponibilité','livraison']))obs.push('Délai / disponibilité'); if(hasAny(l,['sav','garage','atelier','confiance','jamais travaille','fournisseur actuel','satisfait']))obs.push('SAV / confiance'); if(hasAny(l,['charge utile','volume','hauteur','longueur','options','amenagement','aménagement']))obs.push('Produit / configuration'); if(hasAny(l,['ford','renault','mercedes','iveco','volkswagen','peugeot','citroen','fiat','stellantis','concurrent']))obs.push('Concurrence'); return [...new Set(obs)]}
+function detectFinance(t){let l=lower(t), modes=[]; if(hasAny(l,['lld','location longue duree']))modes.push('LLD'); if(hasAny(l,['credit bail','crédit-bail','credit-bail']))modes.push('Crédit-bail'); if(hasAny(l,['financement','mensualite','mensualité','location','loyer']))modes.push('Financement ouvert'); if(hasAny(l,['achat comptant','comptant']))modes.push('Achat comptant'); if(hasAny(l,['reprise','valeur residuelle','vr']))modes.push('Reprise / VR'); return modes.length?[...new Set(modes)].join(', '):'À qualifier'}
+function detectNextAction(t){let l=lower(t); let actions=[]; if(hasAny(l,['essai','test','demonstration','démonstration']))actions.push('Proposer / organiser un essai TGE'); if(hasAny(l,['envoyer offre','faire offre','offre','devis','proposition']))actions.push('Envoyer une offre / proposition'); if(hasAny(l,['chiffrage','chiffrer','lld','financement','mensualite']))actions.push('Réaliser un chiffrage financement'); if(hasAny(l,['rappeler','relancer','relance']))actions.push('Planifier une relance'); if(hasAny(l,['voir decideur','rencontrer dirigeant','patron','gerant']))actions.push('Sécuriser un échange avec le décideur'); if(hasAny(l,['documentation','brochure','fiche technique']))actions.push('Envoyer documentation'); return actions.length?[...new Set(actions)].join(' + '):'Définir une prochaine action claire'}
+function calcScore(d){let score=0; if(d.company!='À compléter')score+=10; if(d.fleetCount>0)score+=10; if(d.project!='À qualifier')score+=15; if(d.timelineUrgency>=3)score+=15; else if(d.timelineUrgency==2)score+=8; if(d.decision.includes('présent'))score+=15; else if(d.decision.includes('identifié'))score+=10; if(d.finance!='À qualifier')score+=10; if(!d.nextAction.startsWith('Définir'))score+=15; if(d.brands!='À compléter')score+=5; if(d.objections.length)score+=5; return Math.min(100,score)}
+function tempFromScore(s){if(s>=80)return 'Très chaud'; if(s>=60)return 'Chaud'; if(s>=40)return 'Tiède'; return 'Froid'}
+function quality(d){let miss=[]; ['company','city','project','timeline','decision','finance'].forEach(k=>{if(String(d[k]).includes('À ')) miss.push(k)}); if(!d.fleetCount)miss.push('parc'); if(miss.length<=1)return {label:'Bonne', cls:'good'}; if(miss.length<=3)return {label:'Moyenne', cls:'warn'}; return {label:'À compléter', cls:'warn'}}
+function analyze(){let t=norm($('raw').value); let fl=detectFleet(t), tl=detectTimeline(t); let d={raw:t, date:new Date().toLocaleString('fr-FR'), company:detectCompany(t), city:detectCity(t), fleet:fl.label, fleetCount:fl.count, brands:detectBrands(t), vehicleType:detectVehicleType(t), project:detectProject(t), timeline:tl.label, timelineUrgency:tl.urgency, decision:detectDecision(t), objections:detectObjections(t), finance:detectFinance(t), nextAction:detectNextAction(t)}; d.score=calcScore(d); d.temp=tempFromScore(d.score); current=d; renderAnalysis(); renderBlocks(); return d}
+function renderAnalysis(){let d=current||{}; $('d_company').innerText=d.company||'—'; $('d_city').innerText=d.city||'—'; $('d_fleet').innerText=d.fleet||'—'; $('d_brands').innerText=d.brands||'—'; $('d_project').innerText=d.project||'—'; $('d_timeline').innerText=d.timeline||'—'; $('d_decision').innerText=d.decision||'—'; $('d_finance').innerText=d.finance||'—'; $('d_objections').innerHTML=(d.objections&&d.objections.length)?d.objections.map(o=>'<span class="pill">'+o+'</span>').join(''):'<span class="pill">Aucune / à qualifier</span>'; $('d_next').innerText=d.nextAction||'—'; $('scoreBar').style.width=(d.score||0)+'%'; $('scoreText').innerText=(d.score||0)+' / 100 — '+(d.temp||'—'); $('headScore').innerText=d.score||0; $('headTemp').innerText=d.temp||'—'; let q=quality(d); $('headQuality').innerText=q.label; $('qualityLabel').innerText='Qualité détection : '+q.label; fillEdit(d)}
+function fillEdit(d){$('e_company').value=d.company||'';$('e_city').value=d.city||'';$('e_fleet').value=d.fleet||'';$('e_brands').value=d.brands||'';$('e_project').value=d.project||'';$('e_timeline').value=d.timeline||'';$('e_decision').value=d.decision||'';$('e_finance').value=d.finance||'';$('e_next').value=d.nextAction||''}
+function applyManual(){if(!current) analyze(); current.company=$('e_company').value; current.city=$('e_city').value; current.fleet=$('e_fleet').value; current.brands=$('e_brands').value; current.project=$('e_project').value; current.timeline=$('e_timeline').value; current.decision=$('e_decision').value; current.finance=$('e_finance').value; current.nextAction=$('e_next').value; current.score=calcScore(current); current.temp=tempFromScore(current.score); renderAnalysis(); renderBlocks(); toast('Corrections appliquées')}
+function renderBlocks(){let d=current||analyze(); let comment=makeComment(d); $('crmBlock').innerText=`COMPTE : ${d.company}\nLOCALISATION : ${d.city}\nDATE VISITE : ${d.date}\nTYPE DE RDV : Visite client / prospect\nPARC ACTUEL : ${d.fleet}\nMARQUE(S) ACTUELLE(S) : ${d.brands}\nTYPE VEHICULE / USAGE : ${d.vehicleType}\nPROJET : ${d.project}\nECHEANCE : ${d.timeline}\nDECISION : ${d.decision}\nOBJECTION(S) : ${(d.objections&&d.objections.length)?d.objections.join(', '):'À qualifier'}\nFINANCEMENT : ${d.finance}\nPROCHAINE ACTION : ${d.nextAction}\nTEMPERATURE : ${d.temp}\nSCORE OPPORTUNITE : ${d.score} / 100\nCOMMENTAIRE :\n${comment}\n\nNOTES BRUTES :\n${d.raw||''}`;
+$('mailBlock').innerText=`Bonjour,\n\nMerci pour notre échange. J’ai bien noté que votre sujet principal concerne ${d.project.toLowerCase()} avec une échéance ${d.timeline.toLowerCase()}.\n\nPour avancer concrètement, je vous propose comme prochaine étape : ${d.nextAction.toLowerCase()}.\n\nL’objectif sera de comparer la solution non seulement sur le prix, mais aussi sur l’usage réel, le coût global, la disponibilité et la valeur pour vos équipes terrain.\n\nBien cordialement,`;
+$('managerBlock').innerText=`${d.company} — ${d.city}\nParc : ${d.fleet} / ${d.brands}\nProjet : ${d.project}\nÉchéance : ${d.timeline}\nDécision : ${d.decision}\nObjection(s) : ${(d.objections&&d.objections.length)?d.objections.join(', '):'À qualifier'}\nFinancement : ${d.finance}\nProchaine action : ${d.nextAction}\nTempérature : ${d.temp}\nScore : ${d.score} / 100`;
+$('phoneBlock').innerText=`Bonjour, je vous appelle suite à notre échange. Je voulais valider avec vous la prochaine étape : ${d.nextAction.toLowerCase()}.\n\nSi cela vous convient, je vous propose d’avancer sur une base simple : confirmer l’usage, chiffrer la solution adaptée et sécuriser le calendrier.\n\nEst-ce que c’est toujours cohérent pour vous ?`;}
+function makeComment(d){let arr=[]; if(d.project!='À qualifier')arr.push('Projet identifié : '+d.project+'.'); if(d.timelineUrgency>=3)arr.push('Échéance courte : priorité de relance élevée.'); if(d.decision.includes('présent'))arr.push('Décideur rencontré : opportunité à sécuriser rapidement.'); else arr.push('Circuit de décision à clarifier.'); if(d.objections.includes('Prix / budget'))arr.push('Travailler le coût global, la mensualité, l’immobilisation et la valeur d’usage.'); if(d.finance!='À qualifier')arr.push('Financement à intégrer dans la proposition.'); return arr.join(' ')}
+function analyzeAndGo(){analyze(); go('analyse')}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===id)); if(id==='history')renderHistory()}
+function loadDemo(){$('raw').value="J’ai vu la société Dupont BTP à Toulouse. Ils ont 8 véhicules Ford, principalement des fourgons. Le parc est vieillissant et le renouvellement est envisagé dans 6 mois. Le dirigeant était présent. Ils trouvent MAN intéressant mais pensent que nous sommes plus chers. Financement LLD à étudier avec mensualité. Prochaine étape : proposer un essai TGE et envoyer une offre avec chiffrage financement."; analyzeAndGo()}
+function copyText(id){navigator.clipboard.writeText($(id).innerText).then(()=>toast('Copié')).catch(()=>alert('Copie non disponible'))}
+function toast(msg){let t=$('toast');t.innerText=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1500)}
+function saveVisit(){if(!current) analyze(); let h=JSON.parse(localStorage.getItem('man_visit_capture_v2')||'[]'); h.unshift(current); h=h.slice(0,50); localStorage.setItem('man_visit_capture_v2',JSON.stringify(h)); toast('Visite sauvegardée')}
+function renderHistory(){let h=JSON.parse(localStorage.getItem('man_visit_capture_v2')||'[]'); if(!h.length){$('historyList').innerHTML='<div class="hint">Aucune visite sauvegardée.</div>';return} $('historyList').innerHTML=h.map((v,i)=>`<div class="visit"><b>${v.company||'Compte'} — ${v.temp||'—'} (${v.score||0}/100)</b><small>${v.date||''} · ${v.city||''} · ${v.project||''}</small><div class="actions"><button class="secondary" onclick="openVisit(${i})">Ouvrir</button><button class="ghost" onclick="copyHistory(${i})">Copier CRM</button></div></div>`).join('')}
+function openVisit(i){let h=JSON.parse(localStorage.getItem('man_visit_capture_v2')||'[]'); current=h[i]; $('raw').value=current.raw||''; renderAnalysis(); renderBlocks(); go('crm')}
+function copyHistory(i){let h=JSON.parse(localStorage.getItem('man_visit_capture_v2')||'[]'); current=h[i]; renderBlocks(); copyText('crmBlock')}
+function clearHistory(){if(confirm('Vider tout l’historique local ?')){localStorage.removeItem('man_visit_capture_v2');renderHistory()}}
+function exportHistory(){let h=JSON.parse(localStorage.getItem('man_visit_capture_v2')||'[]'); let txt=h.map(v=>`${v.date}\n${v.company} — ${v.city}\nScore ${v.score}/100 — ${v.temp}\n${v.raw}\n---`).join('\n'); let blob=new Blob([txt],{type:'text/plain;charset=utf-8'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='historique_visites_crm_voice_capture.txt'; a.click();}
+function toggleRec(){if(recording){stopRec();return} startRec()}
+function startRec(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){alert("Reconnaissance vocale non supportée par ce navigateur. Utilisez le micro du clavier dans la zone de texte.");return} recognition=new SR(); recognition.lang='fr-FR'; recognition.continuous=true; recognition.interimResults=true; recording=true; $('micBtn').classList.add('recording'); $('micBtn').innerText='⏹ Arrêter la dictée'; let final=''; recognition.onresult=e=>{let interim=''; for(let i=e.resultIndex;i<e.results.length;i++){let tr=e.results[i][0].transcript; if(e.results[i].isFinal) final+=tr+' '; else interim+=tr} $('raw').value=norm(($('raw').value+' '+final+' '+interim)); final=''}; recognition.onerror=()=>toast('Dictée interrompue'); recognition.onend=()=>stopRec(false); recognition.start()}
+function stopRec(call=true){recording=false; $('micBtn').classList.remove('recording'); $('micBtn').innerText='🎤 Démarrer la dictée'; if(call && recognition) recognition.stop()}
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "MAN Visit Capture",
+  "short_name": "Visit Capture",
+  "start_url": "./CRM_Voice_Capture_V2.html",
+  "display": "standalone",
+  "background_color": "#071d33",
+  "theme_color": "#0b5cab",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
